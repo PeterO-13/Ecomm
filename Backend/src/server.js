@@ -8,6 +8,8 @@ import connectDB from './config/db.js';
 import { protect } from './middleware/auth.js';
 import { admin } from './middleware/admin.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { getDashboardStats } from './controllers/adminController.js';
+
 
 // Import Controllers
 import { register, login, forgotPassword, resetPassword } from './controllers/authController.js';
@@ -80,6 +82,10 @@ app.post('/api/orders', protect, createOrder);
 app.get('/api/orders', protect, getOrders);
 app.get('/api/orders/:id', protect, getOrder);
 app.put('/api/orders/:id/cancel', protect, cancelOrder);
+
+
+// Admin Dashboard
+app.get('/api/admin/dashboard', protect, admin, getDashboardStats);
 
 // Payment (Protected)
 app.post('/api/payment/create-payment-intent', protect, createPaymentIntent);

@@ -31,10 +31,15 @@ export default function Navbar() {
               Products
             </Link>
             {user?.role === 'admin' && (
-              <Link to="/dashboard" className="text-gray-700 hover:text-primary-600 font-medium transition-colors flex items-center gap-1">
-                <LayoutDashboard className="h-4 w-4" />
-                Dashboard
-              </Link>
+              <>
+                <Link to="/dashboard" className="text-gray-700 hover:text-primary-600 font-medium transition-colors flex items-center gap-1">
+                  <LayoutDashboard className="h-4 w-4" />
+                  Dashboard
+                </Link>
+                <Link to="/admin/products" className="text-gray-700 hover:text-primary-600 font-medium transition-colors">
+                  Products
+                </Link>
+              </>
             )}
             <Link to="/cart" className="relative">
               <ShoppingBag className="h-6 w-6 text-gray-700 hover:text-primary-600 transition-colors" />
@@ -74,9 +79,14 @@ export default function Navbar() {
               Products
             </Link>
             {user?.role === 'admin' && (
-              <Link to="/dashboard" className="block py-2 text-gray-700 hover:text-primary-600" onClick={() => setIsOpen(false)}>
-                Dashboard
-              </Link>
+              <>
+                <Link to="/dashboard" className="block py-2 text-gray-700 hover:text-primary-600" onClick={() => setIsOpen(false)}>
+                  Dashboard
+                </Link>
+                <Link to="/admin/products" className="block py-2 text-gray-700 hover:text-primary-600" onClick={() => setIsOpen(false)}>
+                  Products
+                </Link>
+              </>
             )}
             <Link to="/cart" className="block py-2 text-gray-700 hover:text-primary-600" onClick={() => setIsOpen(false)}>
               Cart {totalItems > 0 && `(${totalItems})`}

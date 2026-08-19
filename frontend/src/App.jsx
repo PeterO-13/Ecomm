@@ -16,6 +16,8 @@ import Profile from './pages/Profile';
 import Dashboard from './pages/Dashboard';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
+import AdminProducts from './pages/AdminProducts';
+
 
 function App() {
   return (
@@ -38,6 +40,7 @@ function App() {
               <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
               <Route path="/dashboard" element={<PrivateRoute adminOnly><Dashboard /></PrivateRoute>} />
               <Route path="*" element={<Navigate to="/" />} />
+              <Route path="/admin/products" element={<PrivateRoute adminOnly><AdminProducts /></PrivateRoute>} />
             </Routes>
             <Toaster
               position="top-right"
