@@ -1,0 +1,63 @@
+﻿services:
+  mongodb:
+    image: mongo:6
+    container_name: ecommerce-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin      # optional, but good practice
+      MONGO_INITDB_ROOT_PASSWORD: secret
+    networks:
+      - ecommerce-network
+
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: ecommerce-backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: "mongodb://admin:secret@mongodb:27017/ecommerce?authSource=admin"
+      JWT_SECRET: your_strong_secret_here_change_in_production
+      JWT_EXPIRE: 7d
+      STRIPE_SECRET_KEY: sk_test_...                # replace with your own
+      STRIPE_WEBHOOK_SECRET: whsec_...              # replace with your own
+      CLIENT_URL: http://localhost:8080   # frontend URL (could also be the public domain)
+    depends_on:
+      - mongodb
+    networks:
+      - ecommerce-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:5000/api    # pass as build arg
+    container_name: ecommerce-frontend
+    restart: always
+    ports:
+      - "8080:80"   # map host port 8080 to container port 80 (80 may require admin privileges)
+    depends_on:
+      - backend
+    networks:
+      - ecommerce-network
+
+volumes:
+  mongo-data:
+
+networks:
+  ecommerce-network:
+    driver: bridge
+
+    
+
+
+

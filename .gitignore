@@ -1,0 +1,41 @@
+# Dependencies
+**/node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend build output
+frontend/dist/
+frontend/.vite/
+
+# Test and coverage output
+coverage/
+**/.nyc_output/
+
+# Logs and runtime files
+*.log
+logs/
+*.pid
+*.seed
+
+# Local Docker and database data
+mongo-data/
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
