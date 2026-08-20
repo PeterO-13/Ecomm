@@ -90,9 +90,6 @@ app.get('/api/admin/dashboard', protect, admin, getDashboardStats);
 // Payment (Protected)
 app.post('/api/payment/create-payment-intent', protect, createPaymentIntent);
 
-// Admin Dashboard (Placeholder)
-app.get('/api/admin/dashboard', protect, admin, (req, res) => res.json({ message: 'Admin Dashboard' }));
-
 // Error Handler
   app.use(errorHandler);
 

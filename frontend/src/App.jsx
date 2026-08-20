@@ -27,6 +27,7 @@ function App() {
           <div className="min-h-screen bg-gray-50">
             <Navbar />
             <Routes>
+              <Route path="/admin/products" element={<PrivateRoute adminOnly><AdminProducts /></PrivateRoute>} />
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
@@ -40,7 +41,6 @@ function App() {
               <Route path="/profile" element={<PrivateRoute><Profile /></PrivateRoute>} />
               <Route path="/dashboard" element={<PrivateRoute adminOnly><Dashboard /></PrivateRoute>} />
               <Route path="*" element={<Navigate to="/" />} />
-              <Route path="/admin/products" element={<PrivateRoute adminOnly><AdminProducts /></PrivateRoute>} />
             </Routes>
             <Toaster
               position="top-right"
